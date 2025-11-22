@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YU Claimed - Request Status</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">
+      <img src="https://i.postimg.cc/5t2Nts5d/image-removebg-preview.png" alt="YU Claimed Logo">
+    </div>
+
+    <div class="dark-mode-toggle" id="darkModeToggle">
+      <div class="toggle-switch">
+        <div class="toggle-slider"></div>
+      </div>
+      <div class="toggle-icon">
+        <i class="fas fa-moon"></i>
+      </div>
+    </div>
+
+    <div class="admin-only">
+      <a href="/admin" class="btn">Admin</a>
+    </div>
+
+    <h1>YU <span class="claimed">CLAIMED</span></h1>
+    <p class="tagline">If You've Lost It We've Got It</p>
+
+    <div class="button-group">
+      <a href="/new-request" class="btn">New Request</a>
+      <a href="/request-status" class="btn">Request Status</a>
+      <a href="/" class="btn">Home</a>
+    </div>
+  </div>
+
+  <div class="form-container">
+    <h2 style="text-align: center; margin-bottom: 20px;">Check Request Status</h2>
+    
+    <form id="statusForm">
+      <div class="form-group">
+        <label for="requestId">Enter Your Request ID</label>
+        <input type="text" id="requestId" name="requestId" required placeholder="e.g., YU-ABC123XYZ">
+      </div>
+      
+      <button type="submit" class="btn" style="width: 100%;">Check Status</button>
+    </form>
+    
+    <div id="requestDetails" class="status-table" style="display: none; margin-top: 30px;"></div>
+  </div>
+
+  <footer>
+    Al Yamamah University
+  </footer>
+
+  <nav class="mobile-nav">
+    <ul>
+      <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="/new-request"><i class="fas fa-plus-circle"></i> New Request</a></li>
+      <li><a href="/request-status" class="active"><i class="fas fa-clipboard-list"></i> Status</a></li>
+    </ul>
+  </nav>
+
+  <script src="/client.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YU Claimed - Admin Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">
+      <img src="https://i.postimg.cc/5t2Nts5d/image-removebg-preview.png" alt="YU Claimed Logo">
+    </div>
+
+    <div class="dark-mode-toggle" id="darkModeToggle">
+      <div class="toggle-switch">
+        <div class="toggle-slider"></div>
+      </div>
+      <div class="toggle-icon">
+        <i class="fas fa-moon"></i>
+      </div>
+    </div>
+
+    <h1>YU <span class="claimed">CLAIMED</span></h1>
+    <p class="tagline">Admin Dashboard</p>
+
+    <div class="button-group">
+      <a href="/new-request" class="btn">New Request</a>
+      <a href="/request-status" class="btn">Request Status</a>
+      <a href="/" class="btn">Home</a>
+    </div>
+  </div>
+
+  <div class="management-container">
+    <div class="dashboard-section">
+      <div class="section-header">
+        <h2>Recent Requests</h2>
+        <div class="date-filter">
+          <span>Today</span>
+          <div class="divider"></div>
+        </div>
+      </div>
+
+      <div class="requests-list" id="todayRequests"></div>
+
+      <div class="section-header">
+        <div class="date-filter">
+          <span>Yesterday</span>
+          <div class="divider"></div>
+        </div>
+      </div>
+
+      <div class="requests-list" id="yesterdayRequests"></div>
+
+      <div class="view-more">
+        <button class="btn-outline" onclick="loadMoreRequests()">View More</button>
+      </div>
+    </div>
+
+    <div class="control-section">
+      <div class="section-header">
+        <h2>Request Control</h2>
+        <div class="breadcrumb">Main Dashboard</div>
+        <button id="closeDetail" class="btn-outline mobile-back-btn">
+          <i class="fas fa-arrow-left"></i> Back to List
+        </button>
+      </div>
+
+      <div class="request-detail">
+        <div class="detail-header">
+          <div class="request-meta">
+            <span class="request-date">Request Date: <strong id="detailRequestDate">-</strong></span>
+          </div>
+        </div>
+
+        <div class="detail-content">
+          <div class="detail-row">
+            <div class="detail-item">
+              <span class="label">Name:</span>
+              <span class="value" id="detailName">-</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Status:</span>
+              <span class="status-badge" id="detailStatus">-</span>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <span class="label">Item:</span>
+            <span class="value" id="detailItem">-</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="label">Date Lost:</span>
+            <span class="value" id="detailDateLost">-</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="label">Email:</span>
+            <span class="value" id="detailEmail">-</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="label">Last Seen:</span>
+            <span class="value" id="detailLastSeen">-</span>
+          </div>
+
+          <div class="detail-item full-width">
+            <span class="label">Description:</span>
+            <div class="description-box" id="detailDescription">-</div>
+          </div>
+
+          <div class="detail-item" id="detailFoundLocation" style="display: none;">
+            <span class="value"></span>
+          </div>
+
+          <div class="detail-item">
+            <button class="btn-outline" id="viewUploadedFile">
+              <i class="fas fa-file"></i>
+              View Uploaded File
+            </button>
+          </div>
+
+          <div class="action-buttons">
+            <button class="btn-success" id="markAsFound">Mark As Found</button>
+            <button class="btn-danger" id="closeRequest">Close Request</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Found Location Modal -->
+  <div id="foundLocationModal" class="found-location-modal">
+    <div class="modal-content-inner">
+      <div class="modal-header">
+        <h3>Mark Item as Found</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Please select where the item was found:</p>
+        <select id="foundLocationSelect" class="form-group" style="width: 100%; padding: 10px; margin: 10px 0;">
+          <option value="">Select Location</option>
+          <option value="Najd">Najd</option>
+          <option value="Tuwaiq">Tuwaiq</option>
+          <option value="Main Building">Main Building</option>
+          <option value="Library">Library</option>
+          <option value="Sports Building">Sports Building</option>
+        </select>
+        <p style="font-size: 0.9rem; color: #666;">This location will be shown to the student when they check their request status.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline" id="cancelFoundLocation">Cancel</button>
+        <button class="btn-success" id="confirmFoundLocation">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Al Yamamah University
+  </footer>
+
+  <script src="/client.js"></script>
+</body>
+</html>
