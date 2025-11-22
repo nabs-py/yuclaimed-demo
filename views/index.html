@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YU Claimed - Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">
+      <img src="https://i.postimg.cc/5t2Nts5d/image-removebg-preview.png" alt="YU Claimed Logo">
+    </div>
+
+    <div class="dark-mode-toggle" id="darkModeToggle">
+      <div class="toggle-switch">
+        <div class="toggle-slider"></div>
+      </div>
+      <div class="toggle-icon">
+        <i class="fas fa-moon"></i>
+      </div>
+    </div>
+
+    <div class="admin-only">
+      <a href="/admin" class="btn">Admin</a>
+    </div>
+
+    <h1>YU <span class="claimed">CLAIMED</span></h1>
+    <p class="tagline">If You've Lost It We've Got It</p>
+
+    <div class="button-group">
+      <a href="/new-request" class="btn">New Request</a>
+      <a href="/request-status" class="btn">Request Status</a>
+      <a href="/" class="btn">Home</a>
+    </div>
+  </div>
+
+  <section class="hero">
+    <img src="https://yu.edu.sa/wp-content/uploads/2023/12/About-YU-scaled.jpg" alt="Campus Image">
+    <div class="hero-text">
+      Claimed is YU's official lost and found website, designed to help you quickly report and recover misplaced items.
+      Simply report your lost item by creating a new request, and track progress anytime through the request status page.
+    </div>
+  </section>
+
+  <div class="found-section">
+    Found an Item on Campus?
+  </div>
+
+  <div class="found-box">
+    If you come across a lost item that does not belong to you, we kindly ask that you leave it with the nearest security
+    desk on campus. This ensures all belongings are safely returned to their rightful owners.
+  </div>
+
+  <footer>
+    Al Yamamah University
+  </footer>
+
+  <nav class="mobile-nav">
+    <ul>
+      <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="/new-request"><i class="fas fa-plus-circle"></i> New Request</a></li>
+      <li><a href="/request-status"><i class="fas fa-clipboard-list"></i> Status</a></li>
+    </ul>
+  </nav>
+
+  <script src="/client.js"></script>
+</body>
+</html>
